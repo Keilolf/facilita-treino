@@ -1,0 +1,44 @@
+# Ambientes e caches locais
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.flet/
+.dart_tool/
+.gradle/
+.vscode/
+.idea/
+
+# Artefatos de compilação e distribuição
+build/
+dist/
+*.apk
+*.aab
+*.apks
+*.log
+
+# Bancos de dados locais
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Credenciais e chaves de assinatura
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+key.properties
+keystore.properties
+local.properties
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
+~$*

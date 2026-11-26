@@ -1,0 +1,27 @@
+[project]
+name = "facilita_treino"
+version = "1.0.0"
+description = "Aplicativo de registro e consulta local de treinos."
+requires-python = ">=3.14,<3.15"
+dependencies = ["flet==1.1.3"]
+
+[tool.flet]
+product = "Facilita Treino"
+bundle_id = "br.com.facilitatreino.app"
+icon_background = "#343C46"
+
+[tool.flet.app]
+path = "."
+module = "main"
+exclude = [".venv", ".flet", ".vscode", "__pycache__", "facilita_treino.db", "facilita_treino.db-wal", "facilita_treino.db-shm", "facilita_treino.db-journal"]
+
+[tool.flet.android]
+adaptive_icon_background = "#343C46"
+
+[tool.flet.android.manifest_application]
+allowBackup = "false"
+fullBackupContent = "false"
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = false
+"android.permission.ACCESS_NETWORK_STATE" = false

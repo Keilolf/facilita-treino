@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=TB, bgcolor="white", nodesep=0.42, ranksep=0.54, splines=polyline, pad=0.08]; node [shape=plain,fontname="Arial"]; edge [color="#555555",fontname="Arial",fontsize=11,dir=none,labeldistance=1.35];
+g [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>grupos_musculares</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">nome : TEXT</TD></TR></TABLE>>];
+e [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>exercicios</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">nome : TEXT</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">nome_normalizado : TEXT</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">FK grupo_muscular_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">predefinido : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">arquivado : INTEGER</TD></TR></TABLE>>];
+m [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>modelos_treino</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">nome : TEXT</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">nome_normalizado : TEXT</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">arquivado : INTEGER</TD></TR></TABLE>>];
+me [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>modelo_exercicios</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK/FK modelo_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK/FK exercicio_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">ordem : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">series : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">repeticoes : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">carga : INTEGER</TD></TR></TABLE>>];
+s [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>sessoes</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">FK modelo_id : INTEGER</TD></TR></TABLE>>];
+se [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#DDDDDD"><B>sessao_exercicios</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK/FK sessao_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK/FK exercicio_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">ordem : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">series : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">repeticoes : INTEGER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">carga : INTEGER</TD></TR></TABLE>>];
+{rank=same; g;m;}
+{rank=same; e;s;}
+{rank=same; me;se;}
+g -> e [taillabel="1",headlabel="0..N"];
+m -> s [taillabel="1",headlabel="0..N"];
+e -> me [taillabel="1",headlabel="0..N"];
+m -> me [taillabel="1",headlabel="0..N"];
+e -> se [taillabel="1",headlabel="0..N"];
+s -> se [taillabel="1",headlabel="0..N"];
+}
